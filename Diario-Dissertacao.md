@@ -126,3 +126,61 @@ Com base apenas na análise do código e da configuração (a stack ainda não f
 - [ ] Ler paper: *MicroRCA-Agent: Microservice Root Cause Analysis Method Based on Large Language Model Agents* (Tang et al.) - apontamentos e análise
 - [ ] Ler paper: *ST-GraphRCA: A Root Cause Analysis Model for Spatio-Temporal Graph Propagation in IoT Edge Computing* (Su et al.) - apontamentos e análise
 
+---
+
+## Semana 7 - 2 a 8 de novembro de 2026
+
+### Tarefas realizadas
+- [x] Apresentação da Sprint 2 de PDE (3 de novembro)
+- [x] Ler paper: *ST-GraphRCA* (Su et al.) - apontamentos e análise
+- [x] Escrever a introdução e a motivação e definir a estrutura do estado da arte
+- [x] Analisar o feedback do orientador sobre o documento da dissertação
+- [x] Levantamento das plataformas de observabilidade existentes (Dynatrace, Datadog, Grafana, ThingsBoard, HolmesGPT)
+- [x] Plano da Sprint 3: arquitetura, tecnologias e mapa de dependências
+
+### Tarefas a realizar
+- [ ] Conhecer o kitchen-services e pô-lo a correr localmente
+- [ ] Escrever a secção *Faults, Incidents and AIOps* do estado da arte
+
+### Notas
+- O orientador pediu que o estado da arte inclua sistemas completos, e não só técnicas, e as especificidades da IoT.
+- As plataformas comerciais não conhecem os dispositivos e o ThingsBoard só tem alarmes por regras. O HolmesGPT é o mais próximo da proposta.
+
+---
+
+## Semana 8 - 9 a 15 de novembro de 2026
+
+### Tarefas realizadas
+- [x] Estudar o kitchen-services e o caminho de uma encomenda (cloud → RabbitMQ → backend → MQTT → dispositivos)
+- [x] Pôr o ambiente local-dev a correr
+- [x] Primeira versão da taxonomia de falhas
+- [x] Escrever a secção *Faults, Incidents and AIOps* do estado da arte e acrescentar as referências em LaTeX
+- [x] Começar o coletor de métricas MQTT
+
+### Tarefas a realizar
+- [ ] Terminar o coletor e criar um dashboard no Grafana
+- [ ] Injetar falhas e verificar se aparecem no dashboard
+
+### Notas
+- A monitorização não tem alertas ativos e não mede as respostas dos dispositivos.
+
+---
+
+## Semana 9 - 16 a 22 de novembro de 2026
+
+### Tarefas realizadas
+- [x] Coletor que mede a latência de cada dispositivo, os comandos atrasados e as encomendas paradas (MQTT + Redis)
+- [x] Dashboard "Kitchen Operations" no Grafana
+- [x] Scripts para injetar 8 falhas (F1 a F8) e medir se foram detetadas
+- [x] Pesquisa de métodos de deteção de anomalias e do papel dos LLMs na deteção
+- [x] Arquitetura proposta para a Sprint 3
+
+### Tarefas a realizar
+- [ ] Slides da Sprint 3 (entrega a 23 de novembro) e apresentação (24 de novembro)
+- [ ] Escolher os métodos de deteção a comparar com os limites fixos
+- [ ] Continuar o estado da arte
+
+### Notas
+- Com limites fixos, F1, F3, F4, F5, F7 e F8 foram detetadas com a causa certa.
+- O F2 (carro lento) não foi detetado, porque não passa os limites. O F6 (navigator em baixo) foi detetado uma vez, mas a causa apontada foi um carro.
+

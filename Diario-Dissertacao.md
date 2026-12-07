@@ -184,3 +184,42 @@ Com base apenas na análise do código e da configuração (a stack ainda não f
 - Com limites fixos, F1, F3, F4, F5, F7 e F8 foram detetadas com a causa certa.
 - O F2 (carro lento) não foi detetado, porque não passa os limites. O F6 (navigator em baixo) foi detetado uma vez, mas a causa apontada foi um carro.
 
+
+---
+
+## Semana 10 - 23 a 29 de novembro de 2026
+
+### Tarefas realizadas
+- [x] Slides e apresentação da Sprint 3 (24 de novembro)
+- [x] Alarmes novos no coletor: ação presa, ação parada por tipo e encomenda parada
+- [x] Exportar as métricas da Sprint 3 do Prometheus para CSV (só guarda 15 dias)
+- [x] Plano da Sprint 4 (24 nov → 15 dez)
+- [x] Recolha de dados de treino: encomendas automáticas com ruído nos tempos e reposição de stock
+- [x] Pesquisa de papers para a secção 3.6 (*Fault Injection and Evaluation*)
+
+### Tarefas a realizar
+- [ ] Métodos de deteção: M1 (mediana + MAD) e Isolation Forest, comparados com os limites fixos (M0)
+- [ ] Terminar a secção 3.1 do estado da arte
+
+### Notas
+- Durante a recolha houve avarias reais, não injetadas (PC desligado, falta de água, req_id errado no navigator, stock sem lotes). O coletor detetou algumas em 20 s a 3 min, mas ninguém viu o alarme e a cozinha ficou parada horas.
+
+---
+
+## Semana 11 - 30 de novembro a 6 de dezembro de 2026
+
+### Tarefas realizadas
+- [x] Escrever a secção 3.1 do estado da arte (3.1.1 taxonomias, 3.1.2 representação do conhecimento, 3.1.3 tabela comparativa)`
+- [x] Registar os incidentes reais (I1–I8) e os alarmes que fazem falta
+- [x] Ronda de teste com falhas injetadas e avaliação automática (ground truth)
+- [x] Página com os resultados (tempo de cada comando comparado com o normal do treino)
+
+### Tarefas a realizar
+- [ ] M1: limites aprendidos por comando (mediana + MAD), com o k escolhido só com o treino (*leave-one-out*)
+- [ ] Isolation Forest (M3) e primeira versão da causa raiz (AC@1/AC@3)
+- [ ] Slides da Sprint 4 (15 de dezembro)
+- [ ] Continuar o estado da arte (3.2 em diante)
+
+### Notas
+- M0 (limites fixos): 15 de 18 falhas detetadas; o carro lento (F2) nunca passa os limites fixos.
+- M1: 18 de 18 falhas, mais depressa (mediana de 19 s contra 23 s), com 1 falso alarme, como o M0.
